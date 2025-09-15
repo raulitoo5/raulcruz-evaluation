@@ -12,6 +12,18 @@ public class Messages {
     public static final String ID_NOT_NULL = "Id must not be null";
 
 
+    public static final String ASSERT_POSITIVE_ID = "Id must be a positive number (0 included)";
+
+    // GET PLAYER
+    public static final String PLAYER_NOT_FOUND = "Player not found";
+    public static final String NO_PLAYER_FOUND = "No player found";
+
+
+    // GET TEAM
+    public static final String TEAM_NOT_FOUND = "Team not found";
+    public static final String NO_TEAM_FOUND = "No team found";
+
+
 
 
 

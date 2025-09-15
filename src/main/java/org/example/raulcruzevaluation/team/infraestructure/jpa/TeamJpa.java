@@ -12,7 +12,7 @@ import java.util.List;
 public class TeamJpa {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Integer id;
     private String nombre_equipo;
 
     @OneToMany(mappedBy = "equipo")
