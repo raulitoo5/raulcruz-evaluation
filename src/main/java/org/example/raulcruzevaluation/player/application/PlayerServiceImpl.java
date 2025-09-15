@@ -1,12 +1,12 @@
 package org.example.raulcruzevaluation.player.application;
 
-import jakarta.persistence.EntityNotFoundException;
-import org.example.raulcruzevaluation.player.domain.PlayerRepository;
+import org.example.raulcruzevaluation.Exception.Exceptions.EntityNotFoundException;
+import org.example.raulcruzevaluation.player.domain.Player;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.UpdatePlayerDto;
-import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerOutputDto;
-import org.example.raulcruzevaluation.player.infraestructure.jpa.PlayerJpa;
-import org.example.raulcruzevaluation.player.infraestructure.jpa.PlayerRepositoryJpa;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerFullOutputDto;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerSimpleOutputDto;
+import org.example.raulcruzevaluation.player.infraestructure.repository.PlayerRepositoryJpa;
 import org.example.raulcruzevaluation.utils.Messages;
 import org.example.raulcruzevaluation.utils.mapper.GlobalMapper;
 import org.example.raulcruzevaluation.utils.validator.Validator;
@@ -26,44 +26,61 @@ public class PlayerServiceImpl implements PlayerService{
 
     @Override
     public boolean save(CreatePlayerDto createPlayerDto) {
-        PlayerJpa player = globalMapper.createPlayerDtoToPlayer(createPlayerDto);
+        Player player = globalMapper.createPlayerDtoToPlayer(createPlayerDto);
         playerRepositoryJpa.save(player);
         return true;
     }
 
     @Override
-    public PlayerOutputDto findPlayerById(int id) {
+    public PlayerFullOutputDto findPlayerById(int id) {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
-        PlayerJpa player = playerRepositoryJpa.findById(id)
+        Player player = playerRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
 
-        return globalMapper.playerToPlayerOutputDto(player);
+        return globalMapper.playerToPlayerFullOutputDto(player);
     }
 
     @Override
-    public List<PlayerOutputDto> findAllPlayers() {
-        List<PlayerJpa> players = playerRepositoryJpa.findAll();
+    public List<PlayerSimpleOutputDto> findAllPlayers() {
+        List<Player> players = playerRepositoryJpa.findAll();
 
         if(players.isEmpty()){
             throw new EntityNotFoundException((Messages.NO_PLAYER_FOUND));
         }
 
         return players.stream()
-                .map(player -> globalMapper.playerToPlayerOutputDto(player))
+                .map(player -> globalMapper.playerToPlayerSimpleOutputDto(player))
                 .toList();
     }
 
     @Override
-    public PlayerOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id) {
+    public PlayerSimpleOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id) {
 
-        if(!playerRepositoryJpa.existsById(id)){
-            throw new EntityNotFoundException(Messages.PLAYER_NOT_FOUND);
-        }
+        Player playerJpa = playerRepositoryJpa.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
 
-        PlayerJpa player = globalMapper.updatePlayerDtoToPlayer(updatePlayerDto);
-        playerRepositoryJpa.save(player);
-        return globalMapper.playerToPlayerOutputDto(player);
+        if ((updatePlayerDto.getNombre() != null))
+            playerJpa.setNombre(updatePlayerDto.getNombre());
+
+        if(updatePlayerDto.getApellidos() != null)
+            playerJpa.setApellidos(updatePlayerDto.getApellidos());
+
+        if(updatePlayerDto.getEdad() != null)
+            playerJpa.setEdad(updatePlayerDto.getEdad());
+
+        if(updatePlayerDto.getEmail() != null)
+            playerJpa.setEmail(updatePlayerDto.getEmail());
+
+        // Aqui comprobar que ese equipo existe
+        if(updatePlayerDto.getEquipo() != null)
+            playerJpa.setEquipo(updatePlayerDto.getEquipo());
+
+        if(updatePlayerDto.getPosicion() != null)
+            playerJpa.setPosicion(updatePlayerDto.getPosicion());
+
+        playerRepositoryJpa.save(playerJpa);
+        return globalMapper.playerToPlayerSimpleOutputDto(playerJpa);
     }
 
     @Override

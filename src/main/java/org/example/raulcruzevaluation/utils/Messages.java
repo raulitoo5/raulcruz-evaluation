@@ -6,11 +6,12 @@ public class Messages {
     public static final String NOMBRE_NOT_NULL = "Name must not be null";
     public static final String APELLIDOS_NOT_NULL = "Surnames must not be null";
     public static final String EDAD_NOT_NULL = "Age must not be null";
+    public static final String EDAD_NOT_NEGATIVE = "Age must not be a negative number";
     public static final String EMAIL_NOT_NULL = "Email must not be null";
     public static final String INCORRECT_EMAIL_FORMAT = "Email must have a correct email format";
 
-    public static final String ID_NOT_NULL = "Id must not be null";
 
+    public static final String ID_NOT_NULL = "Id must not be null";
 
     public static final String ASSERT_POSITIVE_ID = "Id must be a positive number (0 included)";
 
@@ -22,6 +23,10 @@ public class Messages {
     // GET TEAM
     public static final String TEAM_NOT_FOUND = "Team not found";
     public static final String NO_TEAM_FOUND = "No team found";
+
+
+    public static final String INVALID_URL = "Invalid URL";
+
 
 
 

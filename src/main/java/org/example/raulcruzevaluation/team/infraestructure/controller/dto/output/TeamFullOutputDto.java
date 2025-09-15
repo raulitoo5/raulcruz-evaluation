@@ -3,15 +3,14 @@ package org.example.raulcruzevaluation.team.infraestructure.controller.dto.outpu
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerOutputDto;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerSimpleOutputDto;
 
 import java.util.List;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TeamOutputDto {
+public class TeamFullOutputDto{
     private String nombre_equipo;
-
-    private List<PlayerOutputDto> jugadores;
+    private List<PlayerSimpleOutputDto> jugadores;
 }

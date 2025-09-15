@@ -1,13 +1,11 @@
 package org.example.raulcruzevaluation.player.infraestructure.controller.dto.input;
 
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.example.raulcruzevaluation.team.infraestructure.jpa.TeamJpa;
+import org.example.raulcruzevaluation.team.domain.Team;
 import org.example.raulcruzevaluation.utils.Messages;
 
 import java.util.List;
@@ -28,7 +26,7 @@ public class CreatePlayerDto {
     @NotNull(message = Messages.EMAIL_NOT_NULL)
     private String email;
 
-    private TeamJpa equipo;
+    private Team equipo;
 
     private List<String> posicion;
 }

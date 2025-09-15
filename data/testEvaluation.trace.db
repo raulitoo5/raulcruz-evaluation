@@ -1,0 +1,8 @@
+2025-09-15 14:52:50.009246+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PERSON" no encontrada
+Table "PERSON" not found; SQL statement:
+SELECT * FROM PERSON [42102-232]
+2025-09-15 16:45:38.541341+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "JUGADOIRES" no encontrada
+Table "JUGADOIRES" not found; SQL statement:
+SELECT * FROM jugadoires [42102-232]
