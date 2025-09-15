@@ -1,0 +1,47 @@
+package org.example.raulcruzevaluation.player.infraestructure.controller;
+
+import jakarta.validation.Valid;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.UpdatePlayerDto;
+import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerOutputDto;
+import org.example.raulcruzevaluation.utils.Constans;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(Constans.BASE_PLAYER_URL)
+public class PlayerController {
+
+    @Autowired
+    private PlayerService playerService;
+
+    @PostMapping
+    public ResponseEntity<Boolean> save(@Valid @RequestBody CreatePlayerDto createPlayerDto) {
+        return ResponseEntity.ok(playerService.save(createPlayerDto));
+    }
+
+    @GetMapping(Constans.GET_PLAYER_BY_ID)
+    public ResponseEntity<PlayerOutputDto> findPlayerById(@PathVariable int id) {
+        return ResponseEntity.ok(playerService.findPlayerById(id));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PlayerOutputDto>> findAll() {
+        return ResponseEntity.ok(playerService.findAllPlayers());
+    }
+
+
+    @PutMapping(Constans.UPDATE_PLAYER_URL)
+    public ResponseEntity<PlayerOutputDto> updateBook(@RequestBody @Valid UpdatePlayerDto updatePlayerDto, @PathVariable int id) {
+        return ResponseEntity.ok(playerService.updatePlayer(updatePlayerDto, id));
+    }
+
+    @DeleteMapping(Constans.DELETE_PLAYER_BY_ID)
+    public ResponseEntity<Boolean> deletePlayerById(@PathVariable int id) {
+        return ResponseEntity.ok(playerService.deletePlayerById(id));
+    }
+
+}
