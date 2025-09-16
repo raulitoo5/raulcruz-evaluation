@@ -19,8 +19,13 @@ public class Messages {
     public static final String TEAM_NOT_FOUND = "Team not found";
     public static final String NO_TEAM_FOUND = "No team found";
 
+    // LEAGUE
     // CREATE LEAGUE
     public static final String ACTIVE_NOT_NULL = "Param active not must be null";
+
+    // GET LEAGUE
+    public static final String LEAGUE_NOT_FOUND = "League not found";
+    public static final String NO_LEAGUE_FOUND = "No league found";
 
 
 

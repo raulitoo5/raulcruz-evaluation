@@ -39,8 +39,8 @@ public class PlayerController {
     }
 
     // CHECKED. IT WORKS CORRECTLY
-    @PutMapping(Constans.UPDATE_PLAYER_URL)
-    public ResponseEntity<PlayerSimpleOutputDto> updatePlayer(@Valid @RequestBody UpdatePlayerDto updatePlayerDto, @PathVariable int id) {
+    @PatchMapping(Constans.UPDATE_PLAYER_URL)
+    public ResponseEntity<PlayerFullOutputDto> updatePlayer(@Valid @RequestBody UpdatePlayerDto updatePlayerDto, @PathVariable int id) {
         return ResponseEntity.ok(playerService.updatePlayer(updatePlayerDto, id));
     }
 

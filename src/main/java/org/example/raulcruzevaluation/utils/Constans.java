@@ -15,6 +15,12 @@ public class Constans {
     public static final String DELETE_PLAYER_BY_ID = "/{id}";
     public static final String UPDATE_PLAYER_URL = "/{id}";
 
+    // LEAGUE CONTROLLER
+    public static final String BASE_LEAGUE_URL = "/leagues";
+    public static final String GET_LEAGUE_BY_ID = "/{id}";
+    public static final String DELETE_LEAGUE_BY_ID = "/{id}";
+    public static final String UPDATE_LEAGUE_URL = "/{id}";
+
 
 
 }

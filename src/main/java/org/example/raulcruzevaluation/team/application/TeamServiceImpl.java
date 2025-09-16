@@ -75,6 +75,12 @@ public class TeamServiceImpl implements TeamService{
                         : team.getJugadores()
         );
 
+        team.setLiga(
+                updateTeamDto.getLiga() != null
+                    ? updateTeamDto.getLiga()
+                    : team.getLiga()
+        );
+
         teamRepositoryJpa.save(team);
         return globalMapper.teamToTeamSimpleOutputDto(team);
     }

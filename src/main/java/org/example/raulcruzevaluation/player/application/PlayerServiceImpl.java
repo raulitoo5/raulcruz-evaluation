@@ -7,6 +7,8 @@ import org.example.raulcruzevaluation.player.infraestructure.controller.dto.inpu
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerFullOutputDto;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerSimpleOutputDto;
 import org.example.raulcruzevaluation.player.infraestructure.repository.PlayerRepositoryJpa;
+import org.example.raulcruzevaluation.team.domain.Team;
+import org.example.raulcruzevaluation.team.infraestructure.repository.TeamRepositoryJpa;
 import org.example.raulcruzevaluation.utils.Messages;
 import org.example.raulcruzevaluation.utils.mapper.GlobalMapper;
 import org.example.raulcruzevaluation.utils.validator.Validator;
@@ -20,6 +22,10 @@ public class PlayerServiceImpl implements PlayerService{
 
     @Autowired
     private PlayerRepositoryJpa playerRepositoryJpa;
+
+
+    @Autowired
+    private TeamRepositoryJpa teamRepositoryJpa;
 
     @Autowired
     private GlobalMapper globalMapper;
@@ -55,7 +61,7 @@ public class PlayerServiceImpl implements PlayerService{
     }
 
     @Override
-    public PlayerSimpleOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id) {
+    public PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id) {
 
         Player playerJpa = playerRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
@@ -72,15 +78,24 @@ public class PlayerServiceImpl implements PlayerService{
         if(updatePlayerDto.getEmail() != null)
             playerJpa.setEmail(updatePlayerDto.getEmail());
 
-        // Aqui comprobar que ese equipo existe
-        if(updatePlayerDto.getEquipo() != null)
-            playerJpa.setEquipo(updatePlayerDto.getEquipo());
+        // I consider that a player can exists althought it don´t belong to a team so
+        // I have put this if else because I want to consider the case in which we can put the team of a player null
+
+        if(updatePlayerDto.getEquipo()!= null){
+
+            Team team = teamRepositoryJpa.findById(updatePlayerDto.getEquipo().getId())
+                    .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
+
+            playerJpa.setEquipo(team);
+        }else{
+            playerJpa.setEquipo(null);
+        }
 
         if(updatePlayerDto.getPosicion() != null)
             playerJpa.setPosicion(updatePlayerDto.getPosicion());
 
         playerRepositoryJpa.save(playerJpa);
-        return globalMapper.playerToPlayerSimpleOutputDto(playerJpa);
+        return globalMapper.playerToPlayerFullOutputDto(playerJpa);
     }
 
     @Override

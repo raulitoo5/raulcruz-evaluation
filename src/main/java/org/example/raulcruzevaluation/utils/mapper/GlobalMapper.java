@@ -1,5 +1,10 @@
 package org.example.raulcruzevaluation.utils.mapper;
 
+import org.example.raulcruzevaluation.league.domain.League;
+import org.example.raulcruzevaluation.league.infraestructure.controller.dto.input.CreateLeagueDto;
+import org.example.raulcruzevaluation.league.infraestructure.controller.dto.input.UpdateLeagueDto;
+import org.example.raulcruzevaluation.league.infraestructure.controller.dto.output.LeagueFullOutputDto;
+import org.example.raulcruzevaluation.league.infraestructure.controller.dto.output.LeagueSimpleOutputDto;
 import org.example.raulcruzevaluation.player.domain.Player;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.UpdatePlayerDto;
@@ -36,5 +41,16 @@ public interface GlobalMapper {
     UpdatePlayerDto playerToUpdatePlayerDto(Player player);
     PlayerSimpleOutputDto playerToPlayerSimpleOutputDto(Player player);
     PlayerFullOutputDto playerToPlayerFullOutputDto(Player player);
+
+    // LEAGUE MAPPER
+    League createLeagueDtoToLeague(CreateLeagueDto createLeagueDto);
+    League updateLeagueDtoToLeague(CreateLeagueDto updateLeagueDto);
+    League leagueSimpleOutputDtoToLeague(LeagueSimpleOutputDto leagueSimpleOutputDto);
+    League leagueFullOutputDtoToLeague(LeagueFullOutputDto leagueFullOutputDto);
+
+    CreateLeagueDto leagueToCreateLeagueDto(League league);
+    UpdateLeagueDto leagueToUpdateLeagueDto(League league);
+    LeagueSimpleOutputDto leagueToLeagueSimpleOutputDto(League league);
+    LeagueFullOutputDto leagueToLeagueFullOutputDto(League league);
 
 }

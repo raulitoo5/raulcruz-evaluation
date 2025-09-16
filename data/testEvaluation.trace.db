@@ -6,3 +6,7 @@ SELECT * FROM PERSON [42102-232]
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "JUGADOIRES" no encontrada
 Table "JUGADOIRES" not found; SQL statement:
 SELECT * FROM jugadoires [42102-232]
+2025-09-16 11:08:20.790919+02:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "LIGAEQUIPOS" no encontrada
+Table "LIGAEQUIPOS" not found; SQL statement:
+SELECT * FROM LIGAEQUIPOS [42102-232]

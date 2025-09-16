@@ -11,6 +11,6 @@ public interface PlayerService {
     boolean save(CreatePlayerDto createPlayerDto);
     PlayerFullOutputDto findPlayerById(int id);
     List<PlayerSimpleOutputDto> findAllPlayers();
-    PlayerSimpleOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id);
+    PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id);
     boolean deletePlayerById(int id);
 }
