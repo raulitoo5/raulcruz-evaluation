@@ -17,7 +17,6 @@ import org.example.raulcruzevaluation.utils.validator.Validator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -88,8 +87,6 @@ public class TeamServiceImpl implements TeamService{
 
     @Override
     public TeamSimpleOutputDto updateTeam(UpdateTeamDto updateTeamDto, int id) {
-        System.out.println("el id es " + id);
-        System.out.println("lleag aqui 1");
         Team team = teamRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
 

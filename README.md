@@ -73,3 +73,22 @@ Before running the project, make sure you have installed:
     * `DELETE /ligas/{id}` → Delete a league by ID. **(Note: Deleting a league with associated teams will require handling the relationship properly)**
     * `GET /ligas/{id}` → Find a league by ID (detailed view).
     * `GET /ligas` → List all leagues (simplified view).
+* 
+
+📝 Business Logic & Entity Relationships
+This section explains key business rules and how to manage relationships between entities.
+
+## League & Team Association 🏆
+- You cannot associate a team with a league directly through a league endpoint.
+
+- To link a team to a league, you must use the Team PATCH endpoint
+(/equipos/{id}) and provide the league's ID in the request body.
+The league's teams will be updated automatically.
+
+
+
+## Team & Player Association 🤝
+- You cannot add players to a team directly through a team endpoint.
+- Instead, use the Player PATCH endpoint (/players/{id}) to assign a team to a player.
+
+
