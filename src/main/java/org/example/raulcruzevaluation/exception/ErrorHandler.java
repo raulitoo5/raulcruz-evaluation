@@ -1,6 +1,6 @@
-package org.example.raulcruzevaluation.Exception;
+package org.example.raulcruzevaluation.exception;
 
-import org.example.raulcruzevaluation.Exception.Exceptions.*;
+import org.example.raulcruzevaluation.exception.exceptions.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

@@ -1,6 +1,6 @@
 package org.example.raulcruzevaluation.player.application;
 
-import org.example.raulcruzevaluation.Exception.Exceptions.EntityNotFoundException;
+import org.example.raulcruzevaluation.exception.exceptions.EntityNotFoundException;
 import org.example.raulcruzevaluation.player.domain.Player;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.UpdatePlayerDto;

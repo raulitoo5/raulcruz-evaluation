@@ -1,4 +1,4 @@
-package org.example.raulcruzevaluation.Exception.Exceptions;
+package org.example.raulcruzevaluation.exception.exceptions;
 
 public class NoResourceFoundException extends RuntimeException {
     public NoResourceFoundException(String message) {

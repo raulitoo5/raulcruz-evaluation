@@ -1,4 +1,4 @@
-package org.example.raulcruzevaluation.Exception.Exceptions;
+package org.example.raulcruzevaluation.exception.exceptions;
 
 // This exception is for @Valid requirements
 

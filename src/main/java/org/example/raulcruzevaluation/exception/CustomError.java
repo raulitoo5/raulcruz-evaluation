@@ -1,4 +1,4 @@
-package org.example.raulcruzevaluation.Exception;
+package org.example.raulcruzevaluation.exception;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
