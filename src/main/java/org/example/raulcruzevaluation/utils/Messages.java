@@ -10,11 +10,6 @@ public class Messages {
     public static final String EMAIL_NOT_NULL = "Email must not be null";
     public static final String INCORRECT_EMAIL_FORMAT = "Email must have a correct email format";
 
-
-    public static final String ID_NOT_NULL = "Id must not be null";
-
-    public static final String ASSERT_POSITIVE_ID = "Id must be a positive number (0 included)";
-
     // GET PLAYER
     public static final String PLAYER_NOT_FOUND = "Player not found";
     public static final String NO_PLAYER_FOUND = "No player found";
@@ -24,8 +19,18 @@ public class Messages {
     public static final String TEAM_NOT_FOUND = "Team not found";
     public static final String NO_TEAM_FOUND = "No team found";
 
+    // CREATE LEAGUE
+    public static final String ACTIVE_NOT_NULL = "Param active not must be null";
 
+
+
+    // COMMONS ERRORS
+    // INVALID URL
     public static final String INVALID_URL = "Invalid URL";
+    public static final String ID_NOT_NULL = "Id must not be null";
+    public static final String ASSERT_POSITIVE_ID = "Id must be a positive number (0 included)";
+
+
 
 
 

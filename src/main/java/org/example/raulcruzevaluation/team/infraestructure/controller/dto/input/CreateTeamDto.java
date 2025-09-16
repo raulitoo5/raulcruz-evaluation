@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.raulcruzevaluation.league.domain.League;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
 import org.example.raulcruzevaluation.utils.Messages;
 
@@ -18,4 +19,5 @@ public class CreateTeamDto {
     private String nombre_equipo;
 
     private List<CreatePlayerDto> jugadores;
+    private League liga;
 }
