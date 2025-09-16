@@ -10,6 +10,6 @@ public interface LeagueService {
     boolean save(CreateLeagueDto createLeagueDto);
     LeagueFullOutputDto findLeagueById(Integer id);
     List<LeagueSimpleOutputDto> findAllLeagues();
-    LeagueSimpleOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Integer id);
+    LeagueFullOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Integer id);
     boolean deleteLeagueById(Integer id);
 }

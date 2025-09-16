@@ -44,7 +44,7 @@ public interface GlobalMapper {
 
     // LEAGUE MAPPER
     League createLeagueDtoToLeague(CreateLeagueDto createLeagueDto);
-    League updateLeagueDtoToLeague(CreateLeagueDto updateLeagueDto);
+    League updateLeagueDtoToLeague(UpdateLeagueDto updateLeagueDto);
     League leagueSimpleOutputDtoToLeague(LeagueSimpleOutputDto leagueSimpleOutputDto);
     League leagueFullOutputDtoToLeague(LeagueFullOutputDto leagueFullOutputDto);
 

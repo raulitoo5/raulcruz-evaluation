@@ -40,7 +40,7 @@ public class TeamController {
 
     // CHECKED. IT WORKS CORRECTLY
     @PatchMapping(Constans.UPDATE_TEAM_URL)
-    public ResponseEntity<TeamSimpleOutputDto> updateTeam(@Valid @RequestBody UpdateTeamDto updateTeamDto, @PathVariable int id) {
+    public ResponseEntity<TeamSimpleOutputDto> updateTeam(@Valid @RequestBody UpdateTeamDto updateTeamDto, @PathVariable Integer id) {
         return ResponseEntity.ok(teamService.updateTeam(updateTeamDto, id));
     }
 

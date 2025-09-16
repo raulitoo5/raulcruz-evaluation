@@ -36,7 +36,7 @@ public class LeagueController {
     }
 
     @PatchMapping(Constans.UPDATE_LEAGUE_URL)
-    public ResponseEntity<LeagueSimpleOutputDto> dd(@Valid @RequestBody UpdateLeagueDto updateLeagueDto, @PathVariable Integer id) {
+    public ResponseEntity<LeagueFullOutputDto> dd(@Valid @RequestBody UpdateLeagueDto updateLeagueDto, @PathVariable Integer id) {
         return ResponseEntity.ok(leagueService.updateLeague(updateLeagueDto, id));
     }
 

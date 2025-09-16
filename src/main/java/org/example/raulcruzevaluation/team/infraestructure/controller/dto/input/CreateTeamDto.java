@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.raulcruzevaluation.league.domain.League;
-import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
+import org.example.raulcruzevaluation.player.domain.Player;
 import org.example.raulcruzevaluation.utils.Messages;
 
 import java.util.List;
@@ -17,7 +17,6 @@ public class CreateTeamDto {
 
     @NotNull(message = Messages.NOMBRE_NOT_NULL)
     private String nombre_equipo;
-
-    private List<CreatePlayerDto> jugadores;
+    private List<Player> jugadores;
     private League liga;
 }

@@ -78,9 +78,8 @@ public class PlayerServiceImpl implements PlayerService{
         if(updatePlayerDto.getEmail() != null)
             playerJpa.setEmail(updatePlayerDto.getEmail());
 
-        // I consider that a player can exists althought it don´t belong to a team so
-        // I have put this if else because I want to consider the case in which we can put the team of a player null
-
+        // I consider that a player can exist although it doesn’t belong to a team, so
+        // I put this if-else because I want to handle the case in which the team of a player can be null
         if(updatePlayerDto.getEquipo()!= null){
 
             Team team = teamRepositoryJpa.findById(updatePlayerDto.getEquipo().getId())
