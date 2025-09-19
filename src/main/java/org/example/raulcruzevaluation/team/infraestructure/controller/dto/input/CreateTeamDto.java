@@ -15,6 +15,7 @@ import java.util.List;
 @AllArgsConstructor
 public class CreateTeamDto {
 
+    // CAMBIAR POR NOTBLANK ( REVISAR EN TODO)
     @NotNull(message = Messages.NOMBRE_NOT_NULL)
     private String nombre_equipo;
     private List<Player> jugadores;

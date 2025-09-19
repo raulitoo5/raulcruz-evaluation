@@ -22,34 +22,22 @@ public interface GlobalMapper {
 
     // TEAM MAPPER
     Team createTeamDtoToTeam(CreateTeamDto createTeamDto);
-    Team updateTeamDtoToTeam(UpdateTeamDto updateTeamDto);
     Team teamSimpleOutputDtoToTeam(TeamSimpleOutputDto teamSimpleOutputDto);
-    Team teamFullOutputToTeam(TeamFullOutputDto teamFullOutputDto);
 
-    CreateTeamDto teamToCreateTeamDto(Team team);
-    UpdateTeamDto teamToUpdateTeamDto(Team team);
     TeamSimpleOutputDto teamToTeamSimpleOutputDto(Team team);
     TeamFullOutputDto teamToTeamFullOutputDto(Team team);
 
     // PLAYER MAPPER
     Player createPlayerDtoToPlayer(CreatePlayerDto createPlayerDto);
-    Player updatePlayerDtoToPlayer(UpdatePlayerDto updateTeamDto);
     Player playerSimpleOutputDtoToPlayer(PlayerSimpleOutputDto playerSimpleOutputDto);
-    Player playerFullOutputDtoToPlayer(PlayerFullOutputDto playerFullOutputDto);
 
-    CreatePlayerDto playerToCreatePlayerDto(Player player);
-    UpdatePlayerDto playerToUpdatePlayerDto(Player player);
     PlayerSimpleOutputDto playerToPlayerSimpleOutputDto(Player player);
     PlayerFullOutputDto playerToPlayerFullOutputDto(Player player);
 
     // LEAGUE MAPPER
     League createLeagueDtoToLeague(CreateLeagueDto createLeagueDto);
-    League updateLeagueDtoToLeague(UpdateLeagueDto updateLeagueDto);
     League leagueSimpleOutputDtoToLeague(LeagueSimpleOutputDto leagueSimpleOutputDto);
-    League leagueFullOutputDtoToLeague(LeagueFullOutputDto leagueFullOutputDto);
 
-    CreateLeagueDto leagueToCreateLeagueDto(League league);
-    UpdateLeagueDto leagueToUpdateLeagueDto(League league);
     LeagueSimpleOutputDto leagueToLeagueSimpleOutputDto(League league);
     LeagueFullOutputDto leagueToLeagueFullOutputDto(League league);
 

@@ -41,6 +41,7 @@ public class PlayerServiceImpl implements PlayerService{
     public PlayerFullOutputDto findPlayerById(int id) {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
+
         Player player = playerRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
 
@@ -66,6 +67,7 @@ public class PlayerServiceImpl implements PlayerService{
         Player playerJpa = playerRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
 
+        // PONERLO AQUÍ EN MAPPER
         if ((updatePlayerDto.getNombre() != null))
             playerJpa.setNombre(updatePlayerDto.getNombre());
 
