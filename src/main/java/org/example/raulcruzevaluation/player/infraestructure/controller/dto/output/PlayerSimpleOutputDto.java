@@ -10,10 +10,9 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerSimpleOutputDto {
-    private String nombre;
-    private String apellidos;
-    private Integer edad;
+    private String name;
+    private String surnames;
+    private Integer age;
     private String email;
-
-    private List<String> posicion;
+    private List<String> position;
 }

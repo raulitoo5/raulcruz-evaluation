@@ -11,11 +11,12 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerFullOutputDto{
-    private String nombre;
-    private String apellidos;
-    private Integer edad;
+    private String name;
+    private String surnames;
+
+    private Integer age;
     private String email;
 
-    private List<String> posicion;
-    private TeamSimpleOutputDto equipo;
+    private List<String> position;
+    private TeamSimpleOutputDto team;
 }

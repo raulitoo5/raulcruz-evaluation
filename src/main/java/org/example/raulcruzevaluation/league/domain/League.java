@@ -7,18 +7,18 @@ import org.example.raulcruzevaluation.team.domain.Team;
 import java.util.List;
 
 @Data
-@Table(name = "liga")
+@Table(name = "league")
 @Entity
 public class League {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id_liga;
+    private Long id;
 
-    private String nombre_liga;
-    private String descripcion;
-    private boolean activo;
+    private String league_name;
+    private String description;
+    private boolean active;
 
-    @OneToMany(mappedBy = "liga")
-    List<Team> equipos;
+    @OneToMany(mappedBy = "league")
+    List<Team> teams;
 }

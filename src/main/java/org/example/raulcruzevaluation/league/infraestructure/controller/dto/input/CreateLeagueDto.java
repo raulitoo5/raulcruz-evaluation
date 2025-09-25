@@ -1,5 +1,6 @@
 package org.example.raulcruzevaluation.league.infraestructure.controller.dto.input;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -10,10 +11,10 @@ import org.example.raulcruzevaluation.utils.Messages;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CreateLeagueDto {
-    @NotNull(message = Messages.NOMBRE_NOT_NULL)
-    private String nombre_liga;
-    private String descripcion;
+    @NotBlank(message = Messages.NOMBRE_NOT_NULL)
+    private String league_name;
+    private String description;
 
     @NotNull(message = Messages.ACTIVE_NOT_NULL)
-    private boolean activo = false;
+    private boolean active = true;
 }

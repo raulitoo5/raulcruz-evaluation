@@ -1,5 +1,6 @@
 package org.example.raulcruzevaluation.team.application;
 
+import jakarta.transaction.Transactional;
 import org.example.raulcruzevaluation.exception.exceptions.EntityNotFoundException;
 import org.example.raulcruzevaluation.league.domain.League;
 import org.example.raulcruzevaluation.league.infraestructure.repository.LeagueRepositoryJpa;
@@ -35,17 +36,19 @@ public class TeamServiceImpl implements TeamService{
     private GlobalMapper globalMapper;
 
     @Override
-    public boolean save(CreateTeamDto createTeamDto) {
-
+    public TeamSimpleOutputDto save(CreateTeamDto createTeamDto) {
         // I used this if statement because you can create a team without an associated league,
         // but if you provide a league id, we have to ensure that this id references a valid league
-        if (createTeamDto.getLiga() != null && createTeamDto.getLiga().getId_liga() != null) {
-            League liga = leagueRepositoryJpa.findById(createTeamDto.getLiga().getId_liga())
+        if (createTeamDto.getLeague() != null && createTeamDto.getLeague().getId() != null) {
+            League liga = leagueRepositoryJpa.findById(createTeamDto.getLeague().getId())
                     .orElseThrow(() -> new EntityNotFoundException(Messages.LEAGUE_NOT_FOUND));
+            createTeamDto.setLeague(liga);
+        }else{
+            createTeamDto.setLeague(null);
         }
 
-        if (createTeamDto.getJugadores() != null) {
-            List<Player> jugadores = createTeamDto.getJugadores();
+        if (createTeamDto.getPlayers() != null) {
+            List<Player> jugadores = createTeamDto.getPlayers();
 
             List<Player> jugadoresAux = List.of();
             jugadores.forEach(player -> {
@@ -53,17 +56,19 @@ public class TeamServiceImpl implements TeamService{
                         .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND)));
             });
 
-            createTeamDto.setJugadores(jugadoresAux);
+            createTeamDto.setPlayers(jugadoresAux);
+        }else{
+            createTeamDto.setPlayers(null);
         }
 
 
         Team team = globalMapper.createTeamDtoToTeam(createTeamDto);
         teamRepositoryJpa.save(team);
-        return true;
+        return globalMapper.teamToTeamSimpleOutputDto(team);
     }
 
     @Override
-    public TeamFullOutputDto findTeamById(int id) {
+    public TeamFullOutputDto findTeamById(Long id) {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
         Team team = teamRepositoryJpa.findById(id)
@@ -86,38 +91,25 @@ public class TeamServiceImpl implements TeamService{
     }
 
     @Override
-    public TeamSimpleOutputDto updateTeam(UpdateTeamDto updateTeamDto, int id) {
+    @Transactional
+    public TeamSimpleOutputDto updateTeam(UpdateTeamDto updateTeamDto, Long id) {
         Team team = teamRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
 
-        team.setNombre_equipo(
-                updateTeamDto.getNombre_equipo() != null
-                        ? updateTeamDto.getNombre_equipo()
-                        : team.getNombre_equipo()
-        );
+        globalMapper.updaterTeam(updateTeamDto, team);
 
-        if(updateTeamDto.getLigaId() != null) {
-            League liga = leagueRepositoryJpa.findById(updateTeamDto.getLigaId())
-                    .orElseThrow(() -> new EntityNotFoundException(Messages.LEAGUE_NOT_FOUND));
-            team.setLiga(liga);
-        }
-
-        teamRepositoryJpa.save(team);
         return globalMapper.teamToTeamSimpleOutputDto(team);
     }
 
     @Override
-    public boolean deleteTeamById(int id) {
-        if(!teamRepositoryJpa.existsById(id)){
-            throw new EntityNotFoundException(Messages.TEAM_NOT_FOUND);
-        }
+    public boolean deleteTeamById(Long id) {
 
         Team team = teamRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
 
-        List<Player> jugadores = team.getJugadores();
-        jugadores.forEach(player -> player.setEquipo(null));
-        team.setJugadores(null);
+        List<Player> jugadores = team.getPlayers();
+        jugadores.forEach(player -> player.setTeam(null));
+        team.setPlayers(null);
 
         teamRepositoryJpa.deleteById(id);
         return true;

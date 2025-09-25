@@ -8,9 +8,9 @@ import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output
 import java.util.List;
 
 public interface TeamService {
-    boolean save(CreateTeamDto createTeamDto);
-    TeamFullOutputDto findTeamById(int id);
+    TeamSimpleOutputDto save(CreateTeamDto createTeamDto);
+    TeamFullOutputDto findTeamById(Long id);
     List<TeamSimpleOutputDto> findAllTeams();
-    TeamSimpleOutputDto updateTeam(UpdateTeamDto updateTeamDto, int id);
-    boolean deleteTeamById(int id);
+    TeamSimpleOutputDto updateTeam(UpdateTeamDto updateTeamDto, Long id);
+    boolean deleteTeamById(Long id);
 }

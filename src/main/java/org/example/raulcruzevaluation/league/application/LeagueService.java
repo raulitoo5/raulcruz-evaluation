@@ -1,5 +1,6 @@
 package org.example.raulcruzevaluation.league.application;
 
+import org.example.raulcruzevaluation.exception.exceptions.EntityNotFoundException;
 import org.example.raulcruzevaluation.league.infraestructure.controller.dto.input.CreateLeagueDto;
 import org.example.raulcruzevaluation.league.infraestructure.controller.dto.input.UpdateLeagueDto;
 import org.example.raulcruzevaluation.league.infraestructure.controller.dto.output.LeagueFullOutputDto;
@@ -7,9 +8,9 @@ import org.example.raulcruzevaluation.league.infraestructure.controller.dto.outp
 import java.util.List;
 
 public interface LeagueService {
-    boolean save(CreateLeagueDto createLeagueDto);
-    LeagueFullOutputDto findLeagueById(Integer id);
-    List<LeagueSimpleOutputDto> findAllLeagues();
-    LeagueFullOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Integer id);
-    boolean deleteLeagueById(Integer id);
+    LeagueSimpleOutputDto save(CreateLeagueDto createLeagueDto);
+    LeagueFullOutputDto findLeagueById(Long id) throws EntityNotFoundException;
+    List<LeagueSimpleOutputDto> findAllLeagues() throws EntityNotFoundException;
+    LeagueFullOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Long id) throws EntityNotFoundException;
+    boolean deleteLeagueById(Long id) throws EntityNotFoundException;
 }

@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeamFullOutputDto{
-    private String nombre_equipo;
-    private List<PlayerSimpleOutputDto> jugadores;
-    private LeagueSimpleOutputDto liga;
+    private String team_name;
+    private List<PlayerSimpleOutputDto> players;
+    private LeagueSimpleOutputDto league;
 }

@@ -1,6 +1,6 @@
 package org.example.raulcruzevaluation.team.infraestructure.controller.dto.input;
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,9 +15,9 @@ import java.util.List;
 @AllArgsConstructor
 public class CreateTeamDto {
 
-    // CAMBIAR POR NOTBLANK ( REVISAR EN TODO)
-    @NotNull(message = Messages.NOMBRE_NOT_NULL)
-    private String nombre_equipo;
-    private List<Player> jugadores;
-    private League liga;
+    @NotBlank(message = Messages.NOMBRE_NOT_NULL)
+    private String team_name;
+
+    private List<Player> players;
+    private League league;
 }

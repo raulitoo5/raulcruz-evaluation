@@ -1,6 +1,7 @@
 package org.example.raulcruzevaluation.player.infraestructure.controller.dto.input;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,14 +14,16 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdatePlayerDto {
-    private String nombre;
-    private String apellidos;
-    private Integer edad;
+
+    private String name;
+    private String surnames;
+
+    @Positive
+    private Integer age;
 
     @Email( message = Messages.INCORRECT_EMAIL_FORMAT)
     private String email;
 
-    private Team equipo;
-
-    private List<String> posicion;
+    private Team team;
+    private List<String> position;
 }

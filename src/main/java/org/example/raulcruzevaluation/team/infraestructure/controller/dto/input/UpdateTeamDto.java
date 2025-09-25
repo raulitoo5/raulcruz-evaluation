@@ -8,6 +8,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateTeamDto {
-    private String nombre_equipo;
-    private Integer ligaId;
+    private String team_name;
+    private Long leagueId;
 }

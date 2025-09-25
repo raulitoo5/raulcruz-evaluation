@@ -11,8 +11,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LeagueFullOutputDto {
-    private String nombre_liga;
-    private String descripcion;
-    private boolean activo;
-    List<TeamSimpleOutputDto> equipos;
+    private String league_name;
+    private String description;
+    private boolean active;
+    List<TeamSimpleOutputDto> teams;
 }

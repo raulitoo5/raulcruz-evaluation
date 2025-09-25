@@ -8,5 +8,5 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeamSimpleOutputDto {
-    private String nombre_equipo;
+    private String team_name;
 }

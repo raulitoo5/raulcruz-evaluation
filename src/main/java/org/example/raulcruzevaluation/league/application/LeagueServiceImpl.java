@@ -28,14 +28,14 @@ public class LeagueServiceImpl implements LeagueService {
     GlobalMapper mapper;
 
     @Override
-    public boolean save(CreateLeagueDto createLeagueDto) {
+    public LeagueSimpleOutputDto save(CreateLeagueDto createLeagueDto) {
         League league = mapper.createLeagueDtoToLeague(createLeagueDto);
         leagueRepositoryJpa.save(league);
-        return true;
+        return mapper.leagueToLeagueSimpleOutputDto(league);
     }
 
     @Override
-    public LeagueFullOutputDto findLeagueById(Integer id) {
+    public LeagueFullOutputDto findLeagueById(Long id) throws EntityNotFoundException{
 
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
@@ -47,7 +47,7 @@ public class LeagueServiceImpl implements LeagueService {
     }
 
     @Override
-    public List<LeagueSimpleOutputDto> findAllLeagues() {
+    public List<LeagueSimpleOutputDto> findAllLeagues() throws EntityNotFoundException {
         List<League> leagues = leagueRepositoryJpa.findAll();
 
         if(leagues.isEmpty())
@@ -59,36 +59,32 @@ public class LeagueServiceImpl implements LeagueService {
     }
 
     @Override
-    public LeagueFullOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Integer id) {
+    public LeagueFullOutputDto updateLeague(UpdateLeagueDto updateLeagueDto, Long id) throws EntityNotFoundException {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
         League league = leagueRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.LEAGUE_NOT_FOUND));
 
-        if ((updateLeagueDto.getNombre_liga() != null))
-            league.setNombre_liga(updateLeagueDto.getNombre_liga());
-
-        if(updateLeagueDto.getDescripcion() != null)
-            league.setDescripcion(updateLeagueDto.getDescripcion());
-
-        if(updateLeagueDto.isActivo() != league.isActivo())
-            league.setActivo(updateLeagueDto.isActivo());
+        mapper.updateLeague(updateLeagueDto, league);
 
         leagueRepositoryJpa.save(league);
         return mapper.leagueToLeagueFullOutputDto(league);
     }
 
     @Override
-    public boolean deleteLeagueById(Integer id) {
+    public boolean deleteLeagueById(Long id) throws EntityNotFoundException{
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
         League league = leagueRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.LEAGUE_NOT_FOUND));
 
-        for (Team team : league.getEquipos()) {
-            team.setLiga(null);
-            teamRepositoryJpa.save(team);
-        }
+        List<Team> teams = league.getTeams();
+
+        teams.forEach(team -> {
+            team.setLeague(null);
+        });
+
+        league.setTeams(null);
 
         leagueRepositoryJpa.deleteById(id);
         return true;

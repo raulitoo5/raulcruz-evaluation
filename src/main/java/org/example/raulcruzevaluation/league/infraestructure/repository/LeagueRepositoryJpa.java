@@ -5,5 +5,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface LeagueRepositoryJpa extends JpaRepository<League, Integer> {
+public interface LeagueRepositoryJpa extends JpaRepository<League, Long> {
 }

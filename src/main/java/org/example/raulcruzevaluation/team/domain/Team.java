@@ -11,19 +11,19 @@ import java.util.List;
 
 @Entity
 @Data
-@Table(name = "equipos")
+@Table(name = "teams")
 public class Team {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
     @NotBlank(message = Messages.NOMBRE_NOT_NULL)
-    private String nombre_equipo;
+    private String team_name;
 
-    @OneToMany(mappedBy = "equipo")
-    private List<Player> jugadores;
+    @OneToMany(mappedBy = "team")
+    private List<Player> players;
 
     @ManyToOne
     @JoinColumn(name = "id_liga")
-    private League liga;
+    private League league;
 }

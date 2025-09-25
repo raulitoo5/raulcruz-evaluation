@@ -8,9 +8,9 @@ import org.example.raulcruzevaluation.player.infraestructure.controller.dto.outp
 import java.util.List;
 
 public interface PlayerService {
-    boolean save(CreatePlayerDto createPlayerDto);
-    PlayerFullOutputDto findPlayerById(int id);
+    PlayerSimpleOutputDto save(CreatePlayerDto createPlayerDto);
+    PlayerFullOutputDto findPlayerById(Long id);
     List<PlayerSimpleOutputDto> findAllPlayers();
-    PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id);
-    boolean deletePlayerById(int id);
+    PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, Long id);
+    boolean deletePlayerById(Long id);
 }

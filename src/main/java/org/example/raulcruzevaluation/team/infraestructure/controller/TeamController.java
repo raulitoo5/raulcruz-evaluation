@@ -8,6 +8,7 @@ import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output
 import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output.TeamSimpleOutputDto;
 import org.example.raulcruzevaluation.utils.Constans;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,34 +21,29 @@ public class TeamController {
     @Autowired
     private TeamService teamService;
 
-    // CHECKED. IT WORKS CORRECTLY
     @PostMapping
-    public ResponseEntity<Boolean> save(@Valid @RequestBody CreateTeamDto createTeamDto) {
-        return ResponseEntity.ok(teamService.save(createTeamDto));
+    public ResponseEntity<TeamSimpleOutputDto> save(@Valid @RequestBody CreateTeamDto createTeamDto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(teamService.save(createTeamDto));
     }
 
-    // CHECKED. IT WORKS CORRECTLY
     @GetMapping(Constans.GET_TEAM_BY_ID)
-    public ResponseEntity<TeamFullOutputDto> findTeamById(@PathVariable int id) {
-        return ResponseEntity.ok(teamService.findTeamById(id));
+    public ResponseEntity<TeamFullOutputDto> findTeamById(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.OK).body(teamService.findTeamById(id));
     }
 
-    // CHECKED. IT WORKS CORRECTLY
     @GetMapping
     public ResponseEntity<List<TeamSimpleOutputDto>> findAll() {
-        return ResponseEntity.ok(teamService.findAllTeams());
+        return ResponseEntity.status(HttpStatus.OK).body(teamService.findAllTeams());
     }
 
-    // CHECKED. IT WORKS CORRECTLY
     @PatchMapping(Constans.UPDATE_TEAM_URL)
-    public ResponseEntity<TeamSimpleOutputDto> updateTeam(@Valid @RequestBody UpdateTeamDto updateTeamDto, @PathVariable Integer id) {
-        return ResponseEntity.ok(teamService.updateTeam(updateTeamDto, id));
+    public ResponseEntity<TeamSimpleOutputDto> updateTeam(@Valid @RequestBody UpdateTeamDto updateTeamDto, @PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.OK).body(teamService.updateTeam(updateTeamDto, id));
     }
 
-    // CHECKED. IT WORKS CORRECTLY
     @DeleteMapping(Constans.DELETE_TEAM_BY_ID)
-    public ResponseEntity<Boolean> deleteTeamById(@PathVariable int id) {
-        return ResponseEntity.ok(teamService.deleteTeamById(id));
+    public ResponseEntity<Boolean> deleteTeamById(@PathVariable Long id) {
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).body(teamService.deleteTeamById(id));
     }
 }
 

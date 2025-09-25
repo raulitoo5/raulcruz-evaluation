@@ -1,5 +1,6 @@
 package org.example.raulcruzevaluation.player.application;
 
+import jakarta.transaction.Transactional;
 import org.example.raulcruzevaluation.exception.exceptions.EntityNotFoundException;
 import org.example.raulcruzevaluation.player.domain.Player;
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.input.CreatePlayerDto;
@@ -8,6 +9,7 @@ import org.example.raulcruzevaluation.player.infraestructure.controller.dto.outp
 import org.example.raulcruzevaluation.player.infraestructure.controller.dto.output.PlayerSimpleOutputDto;
 import org.example.raulcruzevaluation.player.infraestructure.repository.PlayerRepositoryJpa;
 import org.example.raulcruzevaluation.team.domain.Team;
+import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output.TeamSimpleOutputDto;
 import org.example.raulcruzevaluation.team.infraestructure.repository.TeamRepositoryJpa;
 import org.example.raulcruzevaluation.utils.Messages;
 import org.example.raulcruzevaluation.utils.mapper.GlobalMapper;
@@ -31,14 +33,21 @@ public class PlayerServiceImpl implements PlayerService{
     private GlobalMapper globalMapper;
 
     @Override
-    public boolean save(CreatePlayerDto createPlayerDto) {
+    public PlayerSimpleOutputDto save(CreatePlayerDto createPlayerDto) {
         Player player = globalMapper.createPlayerDtoToPlayer(createPlayerDto);
+
+        if(createPlayerDto.getTeam() != null){
+            Team team = teamRepositoryJpa.findById(createPlayerDto.getTeam().getId())
+                    .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
+            player.setTeam(team);
+        }
+
         playerRepositoryJpa.save(player);
-        return true;
+        return globalMapper.playerToPlayerSimpleOutputDto(player);
     }
 
     @Override
-    public PlayerFullOutputDto findPlayerById(int id) {
+    public PlayerFullOutputDto findPlayerById(Long id) {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
 
@@ -62,45 +71,19 @@ public class PlayerServiceImpl implements PlayerService{
     }
 
     @Override
-    public PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, int id) {
+    @Transactional
+    public PlayerFullOutputDto updatePlayer(UpdatePlayerDto updatePlayerDto, Long id) {
 
         Player playerJpa = playerRepositoryJpa.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(Messages.PLAYER_NOT_FOUND));
 
-        // PONERLO AQUÍ EN MAPPER
-        if ((updatePlayerDto.getNombre() != null))
-            playerJpa.setNombre(updatePlayerDto.getNombre());
+        globalMapper.updaterPlayer(updatePlayerDto, playerJpa);
 
-        if(updatePlayerDto.getApellidos() != null)
-            playerJpa.setApellidos(updatePlayerDto.getApellidos());
-
-        if(updatePlayerDto.getEdad() != null)
-            playerJpa.setEdad(updatePlayerDto.getEdad());
-
-        if(updatePlayerDto.getEmail() != null)
-            playerJpa.setEmail(updatePlayerDto.getEmail());
-
-        // I consider that a player can exist although it doesn’t belong to a team, so
-        // I put this if-else because I want to handle the case in which the team of a player can be null
-        if(updatePlayerDto.getEquipo()!= null){
-
-            Team team = teamRepositoryJpa.findById(updatePlayerDto.getEquipo().getId())
-                    .orElseThrow(() -> new EntityNotFoundException(Messages.TEAM_NOT_FOUND));
-
-            playerJpa.setEquipo(team);
-        }else{
-            playerJpa.setEquipo(null);
-        }
-
-        if(updatePlayerDto.getPosicion() != null)
-            playerJpa.setPosicion(updatePlayerDto.getPosicion());
-
-        playerRepositoryJpa.save(playerJpa);
         return globalMapper.playerToPlayerFullOutputDto(playerJpa);
     }
 
     @Override
-    public boolean deletePlayerById(int id) {
+    public boolean deletePlayerById(Long id) {
         Validator.validateInt(id, Messages.ASSERT_POSITIVE_ID);
 
         if(!playerRepositoryJpa.existsById(id)){

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UpdateLeagueDto {
-    private String nombre_liga;
-    private String descripcion;
-    private boolean activo;
+    private String league_name;
+    private String description;
+    private boolean active;
 }
