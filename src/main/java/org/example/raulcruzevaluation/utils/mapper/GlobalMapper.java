@@ -20,7 +20,6 @@ import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output
 import org.example.raulcruzevaluation.team.infraestructure.controller.dto.output.TeamSimpleOutputDto;
 import org.example.raulcruzevaluation.team.infraestructure.repository.TeamRepositoryJpa;
 import org.example.raulcruzevaluation.utils.Messages;
-import org.hibernate.sql.Update;
 import org.mapstruct.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
